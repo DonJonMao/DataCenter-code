@@ -1,0 +1,17 @@
+.ace-tool/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.log
+
+data/artifacts/
+data/exports/
+data/normalized/
+*.sqlite3
+*.db
+
+知识数据/
+工勘单/
+*.pdf
+*.png

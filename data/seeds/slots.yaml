@@ -1,0 +1,188 @@
+- slot_code: location.data_center_name
+  display_name: 数据中心名称
+  aliases: [机房名称, 数据中心名称, 站点名称]
+  value_type: text
+  default_scope_level: data_center
+  allow_inheritance: false
+  auto_fill_strategy: exact_only
+  risk_level: high
+
+- slot_code: location.address
+  display_name: 数据中心地址
+  aliases: [机房地址, 机房位置, 详细地址]
+  value_type: text
+  default_scope_level: data_center
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: high
+
+- slot_code: location.building_code
+  display_name: 楼宇编号
+  aliases: [机楼编号, 楼栋, 楼宇, 生产楼编号]
+  value_type: text
+  default_scope_level: building
+  allow_inheritance: false
+  auto_fill_strategy: exact_only
+  risk_level: high
+
+- slot_code: location.floor_no
+  display_name: 楼层
+  aliases: [机房楼层, 所在楼层, 楼层]
+  value_type: text
+  default_scope_level: floor
+  allow_inheritance: false
+  auto_fill_strategy: exact_only
+  risk_level: high
+
+- slot_code: location.room_name
+  display_name: 房间名称
+  aliases: [机房房间, 房间编号, 房间名称]
+  value_type: text
+  default_scope_level: room
+  allow_inheritance: false
+  auto_fill_strategy: exact_only
+  risk_level: high
+
+- slot_code: rack.spec_mm
+  display_name: 机柜规格
+  aliases: [机柜规格, 机柜尺寸, 机柜宽高深]
+  value_type: json
+  default_scope_level: rack
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_template_review
+  risk_level: medium
+
+- slot_code: rack.dual_feed
+  display_name: 机柜双路供电
+  aliases: [双路供电, A+B路供电, 是否双路供电]
+  value_type: bool
+  default_scope_level: rack
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: high
+
+- slot_code: rack.pdu_spec
+  display_name: PDU规格
+  aliases: [机柜PDU规格, PDU插孔类型数量, PDU类型]
+  value_type: json
+  default_scope_level: rack
+  allow_inheritance: false
+  auto_fill_strategy: manual_or_exact_fact_only
+  risk_level: high
+
+- slot_code: rack.power_capacity_kw
+  display_name: 单柜功率
+  aliases: [单柜设计平均功率, 机柜功率, 稳定运行功率]
+  value_type: number
+  default_scope_level: rack
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_template_review
+  risk_level: high
+
+- slot_code: power.utility_input_count
+  display_name: 市电引入路数
+  aliases: [市电路数, 外市电路数, 市电引入]
+  value_type: number
+  default_scope_level: building
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: power.generator_count
+  display_name: 柴油发电机数量
+  aliases: [柴发数量, 油机数量, 发电机数量]
+  value_type: number
+  default_scope_level: building
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: power.generator_unit_kw
+  display_name: 单台柴发功率
+  aliases: [单台柴发功率, 发电机额定功率]
+  value_type: number
+  default_scope_level: building
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: power.ups_topology
+  display_name: UPS拓扑
+  aliases: [UPS方式, UPS架构, 双总线, 2+2, 2N]
+  value_type: text
+  default_scope_level: building
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: cooling.mode
+  display_name: 制冷方式
+  aliases: [制冷方式, 空调方式, 冷却方式]
+  value_type: text
+  default_scope_level: room
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited_review
+  risk_level: medium
+
+- slot_code: environment.temperature_range_c
+  display_name: 温度范围
+  aliases: [机房温度, 温度要求]
+  value_type: range
+  default_scope_level: room
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: environment.humidity_range_pct
+  display_name: 湿度范围
+  aliases: [相对湿度, 湿度要求]
+  value_type: range
+  default_scope_level: room
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited
+  risk_level: medium
+
+- slot_code: network.odf_type
+  display_name: ODF类型
+  aliases: [ODF类型, ODF参数, 是否经过ODF]
+  value_type: text
+  default_scope_level: room
+  allow_inheritance: false
+  auto_fill_strategy: manual_or_exact_fact_only
+  risk_level: high
+
+- slot_code: logistics.has_freight_elevator
+  display_name: 是否有货梯
+  aliases: [货梯, 电梯, 运输通道]
+  value_type: bool
+  default_scope_level: building
+  allow_inheritance: false
+  auto_fill_strategy: exact_fact_only
+  risk_level: low
+
+- slot_code: site.tier_level
+  display_name: 机房等级
+  aliases: [T3, Tier3, 钻石五星, 机房等级]
+  value_type: text
+  default_scope_level: data_center
+  allow_inheritance: false
+  auto_fill_strategy: exact_fact_only
+  risk_level: medium
+
+- slot_code: fire.extinguishing_system
+  display_name: 灭火系统类型
+  aliases: [消防类型, 气体灭火, 七氟丙烷]
+  value_type: text
+  default_scope_level: room
+  allow_inheritance: true
+  auto_fill_strategy: exact_or_inherited_review
+  risk_level: medium
+
+- slot_code: ops.delivery_contact
+  display_name: 收货联系人及电话
+  aliases: [机房收货联系人及电话, 收货联系人]
+  value_type: text
+  default_scope_level: data_center
+  allow_inheritance: false
+  auto_fill_strategy: manual_only
+  risk_level: high

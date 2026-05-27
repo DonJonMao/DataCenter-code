@@ -1,0 +1,75 @@
+app:
+  name: datacenter-rag
+  env: production
+  host: 0.0.0.0
+  port: 8010
+  log_level: INFO
+
+paths:
+  project_root: /mnt/nvme/projects/DataCenter
+  knowledge_base_dir: /mnt/nvme/projects/DataCenter/知识数据
+  forms_dir: /mnt/nvme/projects/DataCenter/工勘单
+  normalized_dir: /mnt/nvme/projects/DataCenter/data/normalized
+  exports_dir: /mnt/nvme/projects/DataCenter/data/exports
+  artifacts_dir: /mnt/nvme/projects/DataCenter/data/artifacts
+  logs_dir: /mnt/nvme/projects/DataCenter/logs
+  entity_seed_path: /mnt/nvme/projects/DataCenter/data/seeds/entities.yaml
+  slot_seed_path: /mnt/nvme/projects/DataCenter/data/seeds/slots.yaml
+  glossary_seed_path: /mnt/nvme/projects/DataCenter/data/seeds/glossary.yaml
+  exemplar_seed_path: /mnt/nvme/projects/DataCenter/data/seeds/exemplars.yaml
+
+providers:
+  llm:
+    enabled: true
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8045/v1
+    api_key: EMPTY
+    model: qwen3-32b-judge
+    timeout_s: 90
+    temperature: 0.0
+  embedding:
+    enabled: true
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8018/v1
+    api_key: EMPTY
+    model: /mnt/nvme/Qwen3-Embedding-8B
+    timeout_s: 60
+  reranker:
+    enabled: true
+    provider: http_json
+    base_url: http://127.0.0.1:8002
+    api_key: EMPTY
+    model: /mnt/nvme/Qwen3-Reranker-8B
+    timeout_s: 60
+    endpoint_path: /rerank
+
+database:
+  backend: postgresql
+  url: postgresql+psycopg://datacenter@127.0.0.1:55432/datacenter_rag
+  echo: false
+  auto_create_tables: true
+  pool_pre_ping: true
+  local_runtime_dir: /mnt/nvme/projects/DataCenter/data/artifacts/postgres_local
+
+vector_store:
+  backend: pgvector
+  collection_name: datacenter_fact_chunks
+  dim: 1024
+  host: 127.0.0.1
+  port: 55432
+  use_tls: false
+
+retrieval:
+  top_k: 8
+  lexical_weight: 0.45
+  confidence_weight: 0.55
+
+parsers:
+  max_rows_per_sheet:
+  max_non_empty_cells_per_row:
+  include_empty_paragraphs: false
+
+validation:
+  strict_mode: true
+  auto_fill_min_confidence: 0.75
+  mapper_min_confidence: 0.45

@@ -1,0 +1,11 @@
+name: datacenter-rag
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - postgresql
+  - pip:
+      - matplotlib>=3.8.0,<4.0.0
+      - numpy>=1.26.0,<3.0.0
+      - -e .[dev]

@@ -1,0 +1,108 @@
+- entity_id: city_xian
+  entity_type: city
+  canonical_name: 西安市
+  aliases: [西安]
+  parent_entity_id: null
+  status: high-confidence
+  source_documents: []
+  notes: 城市节点
+
+- entity_id: dc_xian_main
+  entity_type: data_center
+  canonical_name: 中国移动（陕西西安）数据中心
+  aliases: [锦业路数据中心, 锦业路, 中国移动陕西西安数据中心]
+  parent_entity_id: city_xian
+  status: high-confidence
+  source_documents:
+    - 中国移动（陕西西安）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: bld_xian_1prod
+  entity_type: building
+  canonical_name: 1#生产楼
+  aliases: [1号生产楼]
+  parent_entity_id: dc_xian_main
+  status: high-confidence
+  source_documents:
+    - 中国移动（陕西西安）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: city_xianyang
+  entity_type: city
+  canonical_name: 咸阳市
+  aliases: [咸阳]
+  parent_entity_id: null
+  status: high-confidence
+  source_documents: []
+  notes: 城市节点
+
+- entity_id: dc_xianyang_main
+  entity_type: data_center
+  canonical_name: 中国移动（陕西咸阳）数据中心
+  aliases: [咸阳数据中心, 中国移动陕西咸阳数据中心]
+  parent_entity_id: city_xianyang
+  status: high-confidence
+  source_documents:
+    - 中国移动（陕西咸阳）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: bld_xianyang_2prod
+  entity_type: building
+  canonical_name: 2#生产楼
+  aliases: [第二生产楼, 2号生产楼]
+  parent_entity_id: dc_xianyang_main
+  status: high-confidence
+  source_documents:
+    - 中国移动（陕西咸阳）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: city_xixian_candidate
+  entity_type: city
+  canonical_name: 西咸新区
+  aliases: [西咸]
+  parent_entity_id: null
+  status: needs-human-confirmation
+  source_documents:
+    - 中国移动（陕西西咸）数据中心机房情况说明介绍.docx
+  notes: 当前仅用于框架调试
+
+- entity_id: dc_xixian_main
+  entity_type: data_center
+  canonical_name: 中国移动（陕西西咸）数据中心
+  aliases: [西咸数据中心, 中国移动陕西西咸数据中心]
+  parent_entity_id: city_xixian_candidate
+  status: needs-human-confirmation
+  source_documents:
+    - 中国移动（陕西西咸）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: bld_xixian_2
+  entity_type: building
+  canonical_name: 2#楼
+  aliases: [西咸数据中心2号楼]
+  parent_entity_id: dc_xixian_main
+  status: high-confidence
+  source_documents:
+    - 西咸数据中心2号楼维护能力知识库.xlsx
+  notes: 第一批种子
+
+- entity_id: dc_baqiao_chengdong
+  entity_type: data_center
+  canonical_name: 中国移动（西安）灞桥城东数据中心
+  aliases: [城东数据中心, 灞桥城东数据中心]
+  parent_entity_id: city_xian
+  status: high-confidence
+  source_documents:
+    - 中国移动（西安灞桥）数据中心机房情况说明介绍.docx
+  notes: 第一批种子
+
+- entity_id: room_baqiao_402
+  entity_type: room
+  canonical_name: 402机房
+  aliases: [402机房, IDC业务机房]
+  parent_entity_id: dc_baqiao_chengdong
+  status: high-confidence
+  source_documents:
+    - 中国移动（西安灞桥）数据中心机房情况说明介绍.docx
+    - 城东数据中心维护能力知识库.xlsx
+  notes: 先作为高频样例房间

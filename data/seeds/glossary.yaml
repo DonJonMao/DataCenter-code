@@ -1,0 +1,71 @@
+- term: PDU
+  normalized_term: 机柜配电单元
+  term_type: device
+  definition: 机柜内为设备供电的配电单元。
+  aliases: [配电单元]
+  related_slot_codes: [rack.pdu_spec, rack.dual_feed]
+  status: high-confidence
+
+- term: UPS
+  normalized_term: 不间断电源
+  term_type: device
+  definition: 为关键负载提供不间断供电的电源设备。
+  aliases: [不间断电源]
+  related_slot_codes: [power.ups_topology]
+  status: high-confidence
+
+- term: ODF
+  normalized_term: 光纤配线架
+  term_type: device
+  definition: 用于光纤配线、跳接与整理的设备。
+  aliases: [光纤配线架]
+  related_slot_codes: [network.odf_type]
+  status: high-confidence
+
+- term: AHU
+  normalized_term: 间接蒸发冷却机组
+  term_type: device
+  definition: 西咸 6 号楼资料中出现的绿色节能制冷系统缩写。
+  aliases: [间接蒸发冷却系统]
+  related_slot_codes: [cooling.mode]
+  status: high-confidence
+
+- term: 柴发
+  normalized_term: 柴油发电机
+  term_type: alias
+  definition: 数据中心后备电源的常用简称。
+  aliases: [柴油发电机, 油机]
+  related_slot_codes: [power.generator_count, power.generator_unit_kw]
+  status: high-confidence
+
+- term: 双路供电
+  normalized_term: A/B 双路供电
+  term_type: topology
+  definition: 由两路独立供电链路为设备或机柜供电。
+  aliases: [A+B路供电]
+  related_slot_codes: [rack.dual_feed]
+  status: high-confidence
+
+- term: 2N
+  normalized_term: 2N 供电架构
+  term_type: topology
+  definition: 两套完全独立的供电链路架构。
+  aliases: []
+  related_slot_codes: [power.ups_topology]
+  status: high-confidence
+
+- term: 列头柜
+  normalized_term: 列头配电柜
+  term_type: device
+  definition: 机柜列级配电设备。
+  aliases: [列头配电柜]
+  related_slot_codes: [rack.dual_feed, rack.pdu_spec]
+  status: high-confidence
+
+- term: 动环
+  normalized_term: 动力环境监控系统
+  term_type: concept
+  definition: 监测供电、制冷、温湿度、告警等状态的系统。
+  aliases: [动力环境监控系统]
+  related_slot_codes: [environment.temperature_range_c, power.ups_topology]
+  status: high-confidence

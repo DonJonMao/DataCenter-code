@@ -1,0 +1,6 @@
+- exemplar_id: demo_address_patch
+  slot_code: location.address
+  display_name: 机房地址
+  example_input: 机房地址
+  example_output: 陕西省咸阳市秦都区康定路与秦皇大道十字西南角
+  notes: 样例仅用于格式参考，不作为事实来源
